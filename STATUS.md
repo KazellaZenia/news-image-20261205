@@ -59,14 +59,13 @@
 - Determinism: main.py run twice into two output dirs, byte-identical.
   Both runs sha256 9802b45ffd32131759b852e66f6a27d5fa9ffca91c40edf0365715bfe8dd5469
 - File modes: 0644 (entry.png, main.py, README.md, LICENSE).
-- Kit check (node cli/makefun.mjs check --kit . --repo <repo>):
-  4 passed, 2 failed, 15 skipped, 3 checked at submission.
-  FAILs: entrypoint (snapshot had no main.py at root - files were uncommitted
-  at check time; fixed by committing) and transcripts_present (no bundle
-  uploaded yet - parent submitter bundles this builder session).
-  All other local checks pass; repo_created_after_open PASS (beacon root
-  6996f692025c9be9e9b0f36506f112954adcb252, drand round 34542093, emitted
-  2026-12-05T00:14:03Z, after opening 2026-12-05T00:00:00Z).
+- Kit check (node cli/makefun.mjs check --kit . --repo <repo>), re-run after
+  commit 001b2bc874a4c35d98f6dfaccb074f5422f56948:
+  5 passed (competition_open, snapshot 6 files / 168,739 bytes, license_osi
+  MIT, entrypoint main.py -> python3.13, repo_created_after_open), 1 failed,
+  14 skipped, 3 checked at submission.
+  ONLY fail: transcripts_present (no bundle uploaded yet - parent submitter
+  bundles this builder session; expected at builder stage).
 
 ## Build notes
 - makefun anchor: makefun anchor 6996f692025c9be9e9b0f36506f112954adcb252 round 34542093
